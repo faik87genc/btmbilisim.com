@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { ArrowUpRight } from "lucide-react";
 import { ColumnMotif } from "./ColumnMotif";
 import { MotionReveal } from "./MotionReveal";
@@ -26,6 +26,7 @@ export function PillarCard({
     <MotionReveal delay={delay} className="group h-full">
       <Link
         href={href}
+        title={title}
         className={`group/card relative flex h-full flex-col justify-between overflow-hidden rounded-card border p-7 transition-all duration-300 hover:-translate-y-1 hover:border-gold-500/40 ${
           isDark
             ? "border-paper-50/10 bg-navy-800"

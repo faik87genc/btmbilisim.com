@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link, { A } from "@/components/site/Link";
 import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone, Headphones } from "lucide-react";
 import { Container } from "./Container";
 import { site } from "@/lib/site";
@@ -110,12 +110,12 @@ export function Footer() {
                 >
                   Teklif Alın <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-                <a
+                <A
                   href={site.phone.href}
                   className="press inline-flex min-h-12 items-center justify-center gap-2 rounded-control border border-white/30 px-6 text-[0.9375rem] font-semibold tabular-nums text-white transition-colors hover:border-gold-300 hover:text-gold-300"
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" /> {site.phone.display}
-                </a>
+                </A>
               </div>
             </div>
           </div>
@@ -136,32 +136,32 @@ export function Footer() {
           <p className="mt-5 max-w-sm text-sm leading-relaxed">{site.description}</p>
           <ul className="mt-6 space-y-3">
             <li>
-              <a href={site.phone.href} className={contactLink}>
+              <A href={site.phone.href} className={contactLink}>
                 <Phone className={contactIcon} strokeWidth={1.75} aria-hidden="true" />
                 <span className="tabular-nums">{site.phone.display}</span>
-              </a>
+              </A>
             </li>
             <li>
-              <a href={site.whatsapp.href} target="_blank" rel="noopener noreferrer" className={contactLink}>
+              <A href={site.whatsapp.href} target="_blank" rel="noopener noreferrer" className={contactLink}>
                 <MessageCircle className={contactIcon} strokeWidth={1.75} aria-hidden="true" />
                 <span className="tabular-nums">
                   {site.mobile.display} (WhatsApp)<span className="visually-hidden"> (yeni sekmede açılır)</span>
                 </span>
-              </a>
+              </A>
             </li>
             <li>
-              <a href={`mailto:${site.email}`} className={`${contactLink} break-all`}>
+              <A href={`mailto:${site.email}`} className={`${contactLink} break-all`}>
                 <Mail className={contactIcon} strokeWidth={1.75} aria-hidden="true" /> {site.email}
-              </a>
+              </A>
             </li>
             <li>
-              <a href={`mailto:${site.supportEmail.address}`} className={`${contactLink} break-all`}>
+              <A href={`mailto:${site.supportEmail.address}`} className={`${contactLink} break-all`}>
                 <Headphones className={contactIcon} strokeWidth={1.75} aria-hidden="true" />
                 <span>
                   {site.supportEmail.address}
                   <span className="block text-xs text-slate-300/80">{site.supportEmail.label}</span>
                 </span>
-              </a>
+              </A>
             </li>
             <li className="flex items-start gap-3 text-sm">
               <Clock className={contactIcon} strokeWidth={1.75} aria-hidden="true" /> {site.hours.label}
@@ -171,7 +171,7 @@ export function Footer() {
             <ul className="mt-6 flex flex-wrap gap-2" aria-label="Sosyal medya">
               {social.map((s) => (
                 <li key={s.href}>
-                  <a
+                  <A
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -179,7 +179,7 @@ export function Footer() {
                   >
                     {s.label}
                     <span className="visually-hidden"> (yeni sekmede açılır)</span>
-                  </a>
+                  </A>
                 </li>
               ))}
             </ul>
@@ -243,9 +243,9 @@ export function Footer() {
             </button>
             {/* Site-wide credit link: nofollow so Google never reads it as a footer link scheme
                 against the sister site; the in-content links (home, about, IT consulting) carry the SEO value. */}
-            <a href="https://www.iso27001danismanlik.com/" target="_blank" rel="noopener nofollow" className="rounded-sm hover:text-white">
+            <A href="https://www.iso27001danismanlik.com/" target="_blank" rel="noopener nofollow" className="rounded-sm hover:text-white">
               SEO ve Tasarım<span className="visually-hidden"> (yeni sekmede açılır)</span>
-            </a>
+            </A>
           </div>
         </Container>
       </div>

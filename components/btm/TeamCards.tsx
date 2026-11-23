@@ -1,3 +1,4 @@
+import { A } from "@/components/site/Link";
 import { ExternalLink, Mail } from "lucide-react";
 import type { TeamMember } from "@/lib/data/trust";
 
@@ -50,19 +51,19 @@ export function TeamCards({ members, headingLevel = 2 }: { members: TeamMember[]
           {(m.email || m.linkedin) && (
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-4 text-sm">
               {m.email && (
-                <a href={`mailto:${m.email}`} className="inline-flex items-center gap-1.5 font-semibold text-gold-700 hover:text-gold-800">
+                <A href={`mailto:${m.email}`} className="inline-flex items-center gap-1.5 font-semibold text-gold-700 hover:text-gold-800">
                   <Mail className="h-4 w-4" aria-hidden="true" /> {m.email}
-                </a>
+                </A>
               )}
               {m.linkedin && (
-                <a
+                <A
                   href={m.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 font-semibold text-gold-700 hover:text-gold-800"
                 >
                   <ExternalLink className="h-4 w-4" aria-hidden="true" /> LinkedIn<span className="visually-hidden"> (yeni sekmede açılır)</span>
-                </a>
+                </A>
               )}
             </div>
           )}

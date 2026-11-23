@@ -1,3 +1,4 @@
+import { A } from "@/components/site/Link";
 import Image from "next/image";
 import { ArrowRight, Boxes, Handshake, HardHat, Headphones, Phone, ShieldCheck, Waypoints } from "lucide-react";
 import type { Page } from "@/lib/db/schema";
@@ -57,9 +58,9 @@ const DIFFERENTIATORS = [
     text: (
       <>
         Her projeye ISO 27001 baş denetçi deneyimiyle bakarız; belgelendirme için kardeş kuruluşumuzun{" "}
-        <a href="https://www.iso27001danismanlik.com/" className="font-semibold text-gold-700 underline underline-offset-2 hover:text-gold-800">
+        <A href="https://www.iso27001danismanlik.com/" className="font-semibold text-gold-700 underline underline-offset-2 hover:text-gold-800">
           ISO 27001 danışmanlığı
-        </a>{" "}
+        </A>{" "}
         ekibiyle çalışırız.
       </>
     ),
@@ -220,9 +221,9 @@ export function AboutLayout({ page, crumbs }: { page: Page; crumbs: Crumb[] }) {
                       <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-slate-500">{row.label}</dt>
                       <dd className="break-words text-[0.9375rem] leading-snug text-navy-950">
                         {row.href ? (
-                          <a href={row.href} className="rounded-sm font-semibold text-gold-700 hover:text-gold-800">
+                          <A href={row.href} className="rounded-sm font-semibold text-gold-700 hover:text-gold-800">
                             {row.value}
-                          </a>
+                          </A>
                         ) : (
                           row.value
                         )}
@@ -240,12 +241,12 @@ export function AboutLayout({ page, crumbs }: { page: Page; crumbs: Crumb[] }) {
                   <Button href="/#teklif" variant="inverse" className="mt-5 w-full">
                     Keşif talep edin <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Button>
-                  <a
+                  <A
                     href={site.phone.href}
                     className="mt-4 flex min-h-11 items-center justify-center gap-2 rounded-control text-sm font-semibold tabular-nums text-white hover:text-gold-300"
                   >
                     <Phone className="h-4 w-4 text-gold-300" strokeWidth={1.75} aria-hidden="true" /> {site.phone.display}
-                  </a>
+                  </A>
                 </div>
               </div>
             </aside>

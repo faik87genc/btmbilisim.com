@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link, { A } from "@/components/site/Link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Headphones, Mail, MessageCircle, Phone } from "lucide-react";
 import { Container } from "@/components/ensa/Container";
@@ -209,7 +209,7 @@ export default async function ServiceDetailPage({ params }: { params: Params }) 
                   <ol className="toc-v2 max-h-[40vh] space-y-0.5 overflow-y-auto pr-1">
                     {h2s.map((h) => (
                       <li key={h.id}>
-                        <a href={`#${h.id}`}>{h.text}</a>
+                        <A href={`#${h.id}`}>{h.text}</A>
                       </li>
                     ))}
                   </ol>
@@ -221,15 +221,15 @@ export default async function ServiceDetailPage({ params }: { params: Params }) 
                 <p className="mt-2 text-sm leading-relaxed text-slate-500">
                   Ekibimiz ihtiyacınızı ve uygunluk durumunuzu ilk görüşmede netleştirir.
                 </p>
-                <a
+                <A
                   href={site.phone.href}
                   className="press mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-[10px] bg-gold-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-gold-700"
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" /> {site.phone.display}
-                </a>
+                </A>
                 <ul className="mt-5 space-y-2.5 border-t border-slate-200 pt-4 text-sm">
                   <li>
-                    <a
+                    <A
                       href={serviceWhatsAppHref(page.title)}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -237,16 +237,16 @@ export default async function ServiceDetailPage({ params }: { params: Params }) 
                     >
                       <MessageCircle className="h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
                       WhatsApp<span className="visually-hidden"> (yeni sekmede açılır)</span>
-                    </a>
+                    </A>
                   </li>
                   <li>
-                    <a href={`mailto:${site.email}`} className="flex items-center gap-2.5 break-all text-ink-900 transition-colors hover:text-gold-700">
+                    <A href={`mailto:${site.email}`} className="flex items-center gap-2.5 break-all text-ink-900 transition-colors hover:text-gold-700">
                       <Mail className="h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
                       {site.email}
-                    </a>
+                    </A>
                   </li>
                   <li>
-                    <a
+                    <A
                       href={`mailto:${site.supportEmail.address}`}
                       className="flex items-start gap-2.5 break-all text-ink-900 transition-colors hover:text-gold-700"
                     >
@@ -255,7 +255,7 @@ export default async function ServiceDetailPage({ params }: { params: Params }) 
                         {site.supportEmail.address}
                         <span className="block text-xs text-slate-500">{site.supportEmail.label}</span>
                       </span>
-                    </a>
+                    </A>
                   </li>
                 </ul>
               </div>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link, { A } from "@/components/site/Link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ensa/Container";
 import { FaqSection } from "@/components/ensa/FaqSection";
@@ -85,7 +85,7 @@ export function CategoryView({ category, children }: { category: ServiceCategory
               >
                 Ücretsiz keşif isteyin <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <a
+              <A
                 href={serviceWhatsAppHref(category.title)}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -93,7 +93,7 @@ export function CategoryView({ category, children }: { category: ServiceCategory
               >
                 <WhatsAppIcon className="h-4 w-4" />
                 WhatsApp<span className="visually-hidden"> (yeni sekmede açılır)</span>
-              </a>
+              </A>
             </div>
           </div>
         </Container>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link, { A } from "@/components/site/Link";
 import {
   ArrowUpRight,
   BookOpen,
@@ -86,6 +86,7 @@ export function Header() {
                       <div key={a.slug}>
                         <Link
                           href={`/${a.slug}/`}
+                          title={`${a.title} hizmetleri`}
                           className="mb-3 flex items-center justify-between gap-3 border-b border-line pb-2.5 text-navy-950 hover:text-gold-700"
                         >
                           <span className="flex items-center gap-2 font-display text-[15px] font-semibold">
@@ -230,14 +231,14 @@ export function Header() {
             is in the TopBar above; at 1024–1279px only the floating call
             button, for width). Phones use the bottom call bar instead. */}
         <div className="flex items-center gap-2">
-          <a
+          <A
             href={site.phone.href}
             aria-label={`Hemen arayın — ${site.phone.display}`}
             title={`Hemen arayın — ${site.phone.display}`}
             className="press hidden h-10 w-10 shrink-0 items-center justify-center rounded-control border border-slate-400 bg-white text-navy-950 transition-[color,background-color,border-color,transform] hover:border-gold-600 hover:text-gold-700 md:inline-flex lg:hidden xl:inline-flex"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
-          </a>
+          </A>
           <Link
             href="/#teklif"
             className="press hidden h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-control bg-gold-500 px-4 text-sm font-semibold text-white transition-[background-color,transform] hover:bg-gold-700 sm:inline-flex xl:px-5"

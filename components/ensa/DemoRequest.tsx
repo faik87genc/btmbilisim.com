@@ -1,3 +1,4 @@
+import { A } from "@/components/site/Link";
 import { Mail } from "lucide-react";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { site } from "@/lib/site";
@@ -25,7 +26,7 @@ export function DemoRequest({ product, tone = "dark", align = "start" }: { produ
   return (
     <div className={`flex flex-col gap-2 ${align === "center" ? "items-center" : "items-start"}`}>
       <div className={`flex flex-wrap gap-3 ${align === "center" ? "justify-center" : ""}`}>
-        <a
+        <A
           href={demoWhatsAppHref(product)}
           target="_blank"
           rel="noopener noreferrer"
@@ -33,14 +34,14 @@ export function DemoRequest({ product, tone = "dark", align = "start" }: { produ
         >
           <WhatsAppIcon className="h-4 w-4" />
           WhatsApp&apos;tan demo isteyin<span className="visually-hidden"> (yeni sekmede açılır)</span>
-        </a>
-        <a
+        </A>
+        <A
           href={demoMailHref(product)}
           className={`press inline-flex min-h-12 items-center justify-center gap-2 rounded-control px-6 text-[0.9375rem] font-semibold transition-colors ${ghost}`}
         >
           <Mail className="h-4 w-4" aria-hidden="true" />
           E-posta ile isteyin
-        </a>
+        </A>
       </div>
       <p className={`text-xs ${tone === "dark" ? "text-slate-300" : "text-slate-600"}`}>
         Canlı demo panelini ekibimiz sizin için açar ve birlikte inceler.

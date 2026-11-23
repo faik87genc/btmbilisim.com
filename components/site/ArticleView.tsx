@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link, { A } from "@/components/site/Link";
 import { ArrowRight, ChevronDown, Clock, Mail, MessageCircle, Phone, RefreshCw, Tag } from "lucide-react";
 import type { Page } from "@/lib/db/schema";
 import { SiteMarkdown } from "@/components/site/SiteMarkdown";
@@ -34,12 +34,12 @@ function TocList({ toc }: { toc: TocEntry[] }) {
     <ol className="toc-v2 space-y-0.5">
       {toc.map((t) => (
         <li key={t.id}>
-          <a href={`#${t.id}`}>{t.text}</a>
+          <A href={`#${t.id}`}>{t.text}</A>
           {t.children.length > 0 && (
             <ol className="toc-sub space-y-0.5">
               {t.children.map((c) => (
                 <li key={c.id}>
-                  <a href={`#${c.id}`}>{c.text}</a>
+                  <A href={`#${c.id}`}>{c.text}</A>
                 </li>
               ))}
             </ol>
@@ -84,13 +84,13 @@ function ContactCard() {
       </Link>
       <ul className="mt-5 space-y-2.5 border-t border-slate-200 pt-4 text-sm">
         <li>
-          <a href={site.phone.href} className="flex items-center gap-2.5 text-ink-900 transition-colors hover:text-gold-700">
+          <A href={site.phone.href} className="flex items-center gap-2.5 text-ink-900 transition-colors hover:text-gold-700">
             <Phone className="h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
             {site.phone.display}
-          </a>
+          </A>
         </li>
         <li>
-          <a
+          <A
             href={site.whatsapp.href}
             target="_blank"
             rel="noopener noreferrer"
@@ -98,13 +98,13 @@ function ContactCard() {
           >
             <MessageCircle className="h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
             WhatsApp<span className="visually-hidden"> (yeni sekmede açılır)</span>
-          </a>
+          </A>
         </li>
         <li>
-          <a href={`mailto:${site.email}`} className="flex items-center gap-2.5 break-all text-ink-900 transition-colors hover:text-gold-700">
+          <A href={`mailto:${site.email}`} className="flex items-center gap-2.5 break-all text-ink-900 transition-colors hover:text-gold-700">
             <Mail className="h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
             {site.email}
-          </a>
+          </A>
         </li>
       </ul>
     </div>

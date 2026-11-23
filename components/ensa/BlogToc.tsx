@@ -1,3 +1,4 @@
+import { A } from "@/components/site/Link";
 import type { Heading } from "@/lib/markdownStructure";
 
 /** Compact in-article table of contents. Renders nothing when `items` is empty. */
@@ -14,12 +15,12 @@ export function BlogToc({ items }: { items: Heading[] }) {
       <ol className="space-y-1.5 text-sm">
         {items.map((h) => (
           <li key={h.id} className={h.level === 3 ? "pl-4" : ""}>
-            <a
+            <A
               href={`#${h.id}`}
               className="text-slate-600 underline-offset-2 hover:text-gold-600 hover:underline"
             >
               {h.text}
-            </a>
+            </A>
           </li>
         ))}
       </ol>

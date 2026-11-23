@@ -1,3 +1,4 @@
+import { A } from "@/components/site/Link";
 import type { Metadata } from "next";
 import { Phone } from "lucide-react";
 import { AboutTeaser } from "@/components/ensa/AboutTeaser";
@@ -282,13 +283,13 @@ export default function Home() {
               />
               <p className="mt-6 text-sm text-slate-300">
                 Hemen konuşmak isterseniz:{" "}
-                <a href={site.phone.href} className="font-medium text-paper-50 hover:text-gold-300">
+                <A href={site.phone.href} className="font-medium text-paper-50 hover:text-gold-300">
                   {site.phone.display}
-                </a>{" "}
+                </A>{" "}
                 ·{" "}
-                <a href={site.whatsapp.href} target="_blank" rel="noopener noreferrer" className="font-medium text-paper-50 hover:text-gold-300">
+                <A href={site.whatsapp.href} target="_blank" rel="noopener noreferrer" className="font-medium text-paper-50 hover:text-gold-300">
                   WhatsApp
-                </a>
+                </A>
               </p>
             </div>
             <QuoteForm />

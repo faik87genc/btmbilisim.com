@@ -1,3 +1,4 @@
+import { A } from "@/components/site/Link";
 import "./ensa.css";
 import "./pages.css";
 import "./content-guard.css";
@@ -20,12 +21,12 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     <>
       {/* RSS autodiscovery (app/feed.xml). React hoists <link> into <head>. */}
       <link rel="alternate" type="application/rss+xml" title="BTM Bilişim Blog" href="/feed.xml" />
-      <a
+      <A
         href="#main"
         className="absolute -left-[9999px] top-0 z-[100] bg-navy-950 px-5 py-3 text-paper-50 focus:left-0"
       >
         İçeriğe geç
-      </a>
+      </A>
       <ScrollProgress />
       <CookieBanner />
       <TopBar />

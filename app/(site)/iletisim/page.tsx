@@ -1,3 +1,4 @@
+import { A } from "@/components/site/Link";
 import type { Metadata } from "next";
 import { ArrowRight, ArrowUpRight, Clock, Headphones, Mail, MapPin, MessageCircle, Phone, type LucideIcon } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
@@ -71,7 +72,7 @@ export default function ContactPage() {
                 <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                   {channels.map((c) => (
                     <li key={c.label} className={c.wide ? "sm:col-span-2 lg:col-span-1 xl:col-span-2" : undefined}>
-                      <a
+                      <A
                         href={c.href}
                         {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                         className="card card-link group flex h-full flex-col p-6"
@@ -86,7 +87,7 @@ export default function ContactPage() {
                           {c.external && <span className="visually-hidden"> (yeni sekmede açılır)</span>}
                           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                         </span>
-                      </a>
+                      </A>
                     </li>
                   ))}
                 </ul>
@@ -112,7 +113,7 @@ export default function ContactPage() {
                     <dd className="mt-1.5 text-navy-950">{site.supportEmail.label}</dd>
                   </div>
                 </dl>
-                <a
+                <A
                   href={site.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -120,7 +121,7 @@ export default function ContactPage() {
                 >
                   Yol tarifi alın<span className="visually-hidden"> (yeni sekmede açılır)</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+                </A>
                 <div className="-mx-6 -mb-6 mt-4 md:-mx-8 md:-mb-8">
                   <ConsentMap query="Hacıhalil Mah. 1207. Sk. No:1 Match Plaza, 41400 Gebze/Kocaeli" />
                 </div>

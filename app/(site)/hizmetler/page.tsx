@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link, { A } from "@/components/site/Link";
 import { ArrowRight, MonitorCog } from "lucide-react";
 import { site } from "@/lib/site";
 import { absoluteUrl, ogMeta } from "@/lib/siteView";
@@ -73,9 +73,9 @@ export default function ServicesHubPage() {
           <ul className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-2 md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0">
             {serviceCategoryList.map((c) => (
               <li key={c.slug} className="shrink-0">
-                <a href={`#${c.slug}`} className="filter-v2">
+                <A href={`#${c.slug}`} className="filter-v2">
                   {c.shortTitle}
-                </a>
+                </A>
               </li>
             ))}
           </ul>

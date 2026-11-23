@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link, { A } from "@/components/site/Link";
 import { Phone } from "lucide-react";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 import { site } from "@/lib/site";
@@ -21,13 +21,13 @@ export function ContactCta({
       <Container className="relative">
         <SectionHeading tone="dark" align="center" eyebrow="İletişim" title={title} description={description} />
         <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-          <a
+          <A
             href={site.phone.href}
             className="press inline-flex min-h-12 items-center justify-center gap-2 rounded-control bg-white px-6 text-[0.9375rem] font-semibold tabular-nums text-navy-950 transition-colors hover:bg-gold-100"
           >
             <Phone className="h-4 w-4" aria-hidden="true" /> {site.phone.display}
-          </a>
-          <a
+          </A>
+          <A
             href={site.whatsapp.href}
             target="_blank"
             rel="noopener noreferrer"
@@ -35,7 +35,7 @@ export function ContactCta({
           >
             <WhatsAppIcon className="h-4 w-4" />
             WhatsApp&apos;tan yazın<span className="visually-hidden"> (yeni sekmede açılır)</span>
-          </a>
+          </A>
         </div>
         <p className="mt-6 text-center text-sm text-slate-300">
           Yazılı talep tercih ederseniz{" "}

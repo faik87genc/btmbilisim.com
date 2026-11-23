@@ -1,4 +1,5 @@
 "use client";
+import { A } from "@/components/site/Link";
 
 import { useState } from "react";
 
@@ -34,14 +35,14 @@ export function ConsentMap({ query }: Props) {
         <button type="button" className="btn btn-primary btn-sm" onClick={() => setShow(true)}>
           Haritayı Yükle
         </button>
-        <a
+        <A
           className="btn btn-ghost btn-sm"
           href={`https://www.google.com/maps/search/?api=1&query=${q}`}
           target="_blank"
           rel="noopener"
         >
           Google Haritalar&apos;da Aç<span className="visually-hidden"> (yeni sekmede açılır)</span>
-        </a>
+        </A>
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { MapPin, Quote } from "lucide-react";
 import type { CaseStory } from "@/lib/data/trust";
 import { navAreas } from "@/lib/navigation";

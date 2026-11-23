@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { ArrowRight, Check, RotateCcw, ShieldAlert, ShieldCheck, ShieldQuestion } from "lucide-react";
 
 // "Bilgi Güvenliği Risk Skoru" self-check: 8 yes/partly/no questions, scored

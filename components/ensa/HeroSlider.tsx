@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Container } from "./Container";
 import { Button } from "./Button";

@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef, JSX } from "react";
-import Link from "next/link";
+import Link, { A } from "@/components/site/Link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { visit } from "unist-util-visit";
@@ -22,10 +22,10 @@ function Anchor({ href = "", children, node: _node, ...rest }: WithNode<"a">) {
   const isExternal = /^https?:\/\//i.test(href) && !href.includes(site.domain);
   if (isExternal) {
     return (
-      <a href={href} target="_blank" rel="noopener" {...rest}>
+      <A href={href} target="_blank" rel="noopener" {...rest}>
         {children}
         <span className="visually-hidden"> (yeni sekmede açılır)</span>
-      </a>
+      </A>
     );
   }
   if (href.startsWith("/")) {
@@ -37,9 +37,9 @@ function Anchor({ href = "", children, node: _node, ...rest }: WithNode<"a">) {
     );
   }
   return (
-    <a href={href} {...rest}>
+    <A href={href} {...rest}>
       {children}
-    </a>
+    </A>
   );
 }
 

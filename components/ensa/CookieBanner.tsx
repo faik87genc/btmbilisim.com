@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/Link";
 
 // Cookie consent banner. Behaviour (show/hide, accept/reject, GA4 gate, footer
 // "Çerez Tercihleri") lives in components/site/SiteBehavior.tsx and is keyed

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link, { A } from "@/components/site/Link";
 import { ArrowRight, ChevronRight, Phone } from "lucide-react";
 import type { Page } from "@/lib/db/schema";
 import { JsonLd } from "@/components/site/Parts";
@@ -297,9 +297,9 @@ export function CtaBand({
           <p className="relative mt-8 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-white/20 pt-5 text-sm text-white/90">
             <Phone className="h-4 w-4" aria-hidden="true" />
             Doğrudan uzman ekibe ulaşın:
-            <a href={site.phone.href} className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+            <A href={site.phone.href} className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
               {site.phone.display}
-            </a>
+            </A>
           </p>
         </div>
       </Container>

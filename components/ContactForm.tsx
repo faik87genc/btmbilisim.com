@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link, { A } from "@/components/site/Link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { FieldError, Req, RequiredNote, useFieldErrors } from "@/components/FieldErrors";
 import quoteForm from "@/lib/data/quote-form.json";
@@ -155,13 +155,13 @@ export function ContactForm() {
       </p>
       {status === "fallback" && fallback && (
         <div className="form-fallback">
-          <a ref={fallbackRef} className="btn btn-primary" href={fallback.wa} target="_blank" rel="noopener">
+          <A ref={fallbackRef} className="btn btn-primary" href={fallback.wa} target="_blank" rel="noopener">
             WhatsApp ile Gönder
             <span className="visually-hidden"> (yeni sekmede açılır)</span>
-          </a>
-          <a className="btn btn-ghost" href={fallback.mail}>
+          </A>
+          <A className="btn btn-ghost" href={fallback.mail}>
             E-posta ile Gönder
-          </a>
+          </A>
         </div>
       )}
       <p className="form-note">

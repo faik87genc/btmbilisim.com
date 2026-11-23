@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { ButtonHTMLAttributes, ReactNode } from "react";
 
 // Identity v2 buttons: 48px (sm 40px), 10px radius (never a pill), press

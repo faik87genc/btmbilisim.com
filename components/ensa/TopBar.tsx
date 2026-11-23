@@ -1,3 +1,4 @@
+import { A } from "@/components/site/Link";
 import { Headphones, MapPin, Phone, SearchCheck } from "lucide-react";
 import { Container } from "./Container";
 import { site } from "@/lib/site";
@@ -22,10 +23,10 @@ export function TopBar() {
             </li>
           ))}
         </ul>
-        <a href={site.phone.href} className="flex shrink-0 items-center gap-1.5 font-semibold tabular-nums text-white hover:text-gold-300">
+        <A href={site.phone.href} className="flex shrink-0 items-center gap-1.5 font-semibold tabular-nums text-white hover:text-gold-300">
           <Phone className="h-3.5 w-3.5 text-gold-300" aria-hidden="true" />
           {site.phone.display}
-        </a>
+        </A>
       </Container>
     </div>
   );

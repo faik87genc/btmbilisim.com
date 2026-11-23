@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import {
   ArrowUpRight,
   Boxes,
@@ -43,6 +43,7 @@ export function ProductCard({
     <MotionReveal delay={delay} className="h-full">
       <Link
         href={`/yazilim-urunlerimiz/${product.slug}/`}
+        title={product.name}
         className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-lg border p-6 transition-all duration-300 hover:-translate-y-1 hover:border-gold-500/50 ${
           isDark
             ? "border-paper-50/10 bg-navy-800 hover:shadow-[0_18px_40px_-24px_rgba(0,0,0,0.5)]"

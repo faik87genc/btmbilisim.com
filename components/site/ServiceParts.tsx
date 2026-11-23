@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link, { A } from "@/components/site/Link";
 import { ArrowRight, ArrowUpRight, Check, ChevronRight, Phone } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Container } from "@/components/ensa/Container";
@@ -60,7 +60,7 @@ export function HeroActions({ service }: { service: string }) {
         >
           Ücretsiz keşif isteyin <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
-        <a
+        <A
           href={serviceWhatsAppHref(service)}
           target="_blank"
           rel="noopener noreferrer"
@@ -68,13 +68,13 @@ export function HeroActions({ service }: { service: string }) {
         >
           <WhatsAppIcon className="h-4 w-4" />
           WhatsApp&apos;tan yazın<span className="visually-hidden"> (yeni sekmede açılır)</span>
-        </a>
-        <a
+        </A>
+        <A
           href={site.phone.href}
           className="press hidden h-12 items-center justify-center gap-2 rounded-[10px] px-3 text-sm font-semibold tabular-nums text-navy-950 transition-colors hover:text-gold-700 md:inline-flex"
         >
           <Phone className="h-4 w-4 text-gold-600" aria-hidden="true" /> {site.phone.display}
-        </a>
+        </A>
       </div>
       <p className="mt-4 text-sm text-slate-500">İlk görüşme ve keşif ücretsizdir; doğrudan uzman ekibe ulaşırsınız.</p>
     </div>

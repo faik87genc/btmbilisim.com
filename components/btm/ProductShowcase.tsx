@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
@@ -203,6 +203,7 @@ export function ProductShowcase({ products }: { products: Product[] }) {
           </div>
           <Link
             href={`/yazilim-urunlerimiz/${p.slug}/`}
+            title={`${p.name} ürününü inceleyin`}
             className="btn btn-primary shrink-0"
           >
             Ürünü inceleyin <ArrowRight className="h-4 w-4" aria-hidden="true" />

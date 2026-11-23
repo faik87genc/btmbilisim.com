@@ -1,3 +1,4 @@
+import { A } from "@/components/site/Link";
 import type { ComponentPropsWithoutRef } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -16,15 +17,15 @@ function Anchor({ href = "", children, ...rest }: ComponentPropsWithoutRef<"a">)
     /^https?:\/\//i.test(href) && !href.includes(site.domain);
   if (isExternal) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" {...rest}>
+      <A href={href} target="_blank" rel="noopener noreferrer" {...rest}>
         {children}
-      </a>
+      </A>
     );
   }
   return (
-    <a href={href} {...rest}>
+    <A href={href} {...rest}>
       {children}
-    </a>
+    </A>
   );
 }
 

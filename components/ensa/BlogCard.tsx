@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { CalendarDays, ArrowUpRight, Newspaper } from "lucide-react";
 import type { Page } from "@/lib/db/schema";
 
@@ -41,6 +41,7 @@ export function BlogCard({
     <MotionReveal delay={delay} className="h-full">
       <Link
         href={`/${post.slug}/`}
+        title={post.title}
         className="card card-link group flex h-full flex-col overflow-hidden"
       >
         <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-navy-900">

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site/Link";
 
 // logo-full.webp is 779x240 (navy + orange on transparent); the light
 // variant has the navy text in white for dark backgrounds.

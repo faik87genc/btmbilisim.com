@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link, { A } from "@/components/site/Link";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -151,7 +151,7 @@ export default function Home() {
               <h2 className="font-display text-xl font-bold tracking-[-0.01em] text-navy-950">Bize doğrudan ulaşın</h2>
               <p className="mt-1 text-sm leading-relaxed text-slate-500">Arayın veya WhatsApp&apos;tan yazın; ihtiyacınızı uzmanla birlikte netleştirin.</p>
               <div className="mt-5 space-y-2.5">
-                <a
+                <A
                   href={site.phone.href}
                   className="press flex items-center gap-3.5 rounded-control bg-gold-500 px-4 py-3 text-white transition-colors hover:bg-gold-700"
                 >
@@ -160,8 +160,8 @@ export default function Home() {
                     <span className="block text-xs font-medium text-white/85">Hemen arayın</span>
                     <span className="block font-display text-lg font-bold tabular-nums">{site.phone.display}</span>
                   </span>
-                </a>
-                <a
+                </A>
+                <A
                   href={site.whatsapp.href}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -174,7 +174,7 @@ export default function Home() {
                     </span>
                     <span className="block font-display text-lg font-bold tabular-nums">{site.mobile.display}</span>
                   </span>
-                </a>
+                </A>
               </div>
               <p className="mt-4 flex items-center gap-2 text-sm text-slate-500">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-teal-600" aria-hidden="true" />
@@ -202,14 +202,14 @@ export default function Home() {
                 <span>
                   Projelerimiz ISO 27001 baş denetçi deneyimiyle yürütülür; KVKK ve ISO 27001 gereksinimleri her kurulumun
                   parçasıdır. Belgelendirme sürecinde{" "}
-                  <a
+                  <A
                     href="https://www.iso27001danismanlik.com/"
                     target="_blank"
                     rel="noopener"
                     className="font-semibold text-gold-700 underline decoration-gold-600/40 underline-offset-4 hover:decoration-current"
                   >
                     ISO 27001 danışmanlığı<span className="visually-hidden"> (yeni sekmede açılır)</span>
-                  </a>{" "}
+                  </A>{" "}
                   ekibimizle birlikte çalışırız.
                 </span>
               </p>
@@ -257,7 +257,7 @@ export default function Home() {
               const Icon = categoryIcons[c.slug];
               return (
                 <MotionReveal key={c.slug} as="li" delay={(i % 3) * 0.05} className="h-full">
-                  <Link href={`/${c.slug}/`} className="card card-link group flex h-full flex-col p-6 md:p-7">
+                  <Link href={`/${c.slug}/`} title={c.title} className="card card-link group flex h-full flex-col p-6 md:p-7">
                     <span className="flex items-start justify-between gap-4">
                       <IconTile icon={Icon} size="lg" />
                       <ArrowUpRight
@@ -278,6 +278,7 @@ export default function Home() {
 
           <Link
             href="/risk-skoru-testi/"
+            title="Ücretsiz siber güvenlik risk skoru testi"
             className="card card-link mt-6 flex flex-col items-start justify-between gap-5 p-6 sm:flex-row sm:items-center md:p-7"
           >
             <span className="flex items-center gap-4">
@@ -349,7 +350,7 @@ export default function Home() {
               <ul className="grid grid-cols-1 gap-4">
                 {SOFTWARE_SERVICES.map((s) => (
                   <li key={s.href}>
-                    <Link href={s.href} className="card-dark card-link group flex items-start gap-4 p-5 md:p-6">
+                    <Link href={s.href} title={s.title} className="card-dark card-link group flex items-start gap-4 p-5 md:p-6">
                       <IconTile icon={s.icon} tone="dark" size="lg" />
                       <span className="flex-1">
                         <span className="flex items-center justify-between gap-3 font-display text-lg font-semibold text-white">
@@ -414,9 +415,9 @@ export default function Home() {
                 <div>
                   <dt className={LABEL}>Telefon</dt>
                   <dd className="mt-1.5">
-                    <a href={site.phone.href} className="font-semibold tabular-nums text-gold-700 hover:text-gold-800">
+                    <A href={site.phone.href} className="font-semibold tabular-nums text-gold-700 hover:text-gold-800">
                       {site.phone.display}
-                    </a>
+                    </A>
                   </dd>
                 </div>
               </dl>

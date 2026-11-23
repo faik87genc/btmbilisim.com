@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site/Link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Page } from "@/lib/db/schema";
 import { getAllTags, getPublishedPages, postLikePages } from "@/lib/pages";
