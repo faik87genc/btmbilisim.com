@@ -12,9 +12,9 @@ import { site } from "@/lib/site";
 import { absoluteUrl } from "@/lib/siteView";
 import { DEFAULT_OG_IMAGE, organizationJsonLd } from "@/lib/structuredData";
 
-const TITLE = `İletişim${site.titleSuffix}`;
+const TITLE = `İletişim: Teklif ve Destek Talebi${site.titleSuffix}`;
 const DESCRIPTION =
-  "Siber güvenlik, sızma testi, ağ altyapısı, sunucu, bulut, yazılım ürünleri ve IT destek ihtiyaçlarınız için BTM Bilişim ile iletişime geçin. Telefon, WhatsApp, e-posta ve adres bilgilerimiz.";
+  "Siber güvenlik, ağ altyapısı, sunucu, bulut ve IT destek için BTM Bilişim ile iletişime geçin: telefon, WhatsApp, e-posta, adres ve teklif formu.";
 
 export const metadata: Metadata = {
   title: TITLE,

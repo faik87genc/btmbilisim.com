@@ -3,6 +3,8 @@ export type Product = {
   code: string;
   name: string;
   tagline: string;
+  /** <title> when "name — tagline | BTM Bilişim" would pass 60 characters. */
+  seoTitle?: string;
   category: string;
   description: string;
   metaDescription: string;
@@ -50,6 +52,7 @@ export const products: Product[] = [
     code: "BTM / TAHSİLAT",
     name: "Çek Senet Programı",
     tagline: "Çek basım ve Logo entegrasyon yazılımı",
+    seoTitle: "Çek Senet Programı: Logo Entegre Çek Basımı",
     category: "Finans Yazılımı",
     description:
       "Kurumsal çek senet programı: Excel listesinden çekleri içe aktarın, kontrol edin ve bankanıza özel tasarımlarla yazdırın. Çoklu firma desteği, Logo ERP entegrasyonu ve tam işlem kaydıyla çek basım sürecini tek ekrandan yönetin.",
@@ -221,6 +224,7 @@ export const products: Product[] = [
     code: "BTM / AI PENTEST",
     name: "PentForce",
     tagline: "Yapay zekâ destekli otonom sızma testi platformu",
+    seoTitle: "PentForce: Otonom Sızma Testi Platformu",
     category: "Siber Güvenlik Çözümleri",
     description:
       "Web uygulamaları, ağ altyapısı, IoT/OT ve SCADA protokolleri, kaynak kod incelemesi ve otomatik istismar adımlarını içeren 38 fazlık test sürecini insan müdahalesi beklemeden yürüten; kendi yerel yapay zekâ modeliyle internet bağlantısı olmayan (air-gapped) ağlarda da çalışan sızma testi platformu.",
@@ -265,6 +269,7 @@ export const products: Product[] = [
     code: "BTM / MSP",
     name: "FORNET ENTERPRISE",
     tagline: "MSP'ler için izleme, erişim ve güvenlik platformu",
+    seoTitle: "FORNET ENTERPRISE: MSP İzleme ve Güvenlik",
     category: "Sistem & Network Çözümleri",
     description:
       "Farklı lokasyonlara dağılmış binlerce cihazı aynı ekranda takip eden; her müşteriyi konteyner tabanlı çok kiracılı yapıda kriptografik olarak ayrı tutan, farklı markaların VPN bağlantılarını otomatikleştiren ve Apache Guacamole ile HashiCorp Vault üzerine kurulu yetkili erişim (PAM) katmanı sunan, yönetilen hizmet sağlayıcılara (MSP) yönelik merkezi yönetim platformu.",

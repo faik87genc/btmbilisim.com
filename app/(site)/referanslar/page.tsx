@@ -13,7 +13,7 @@ import { absoluteUrl } from "@/lib/siteView";
 
 export const metadata: Metadata = {
   title: `Referanslarımız${site.titleSuffix}`,
-  description: "BTM Bilişim'in hizmet verdiği kurumlar.",
+  description: "BTM Bilişim'in siber güvenlik, ağ altyapısı, bulut ve yazılım projelerinde hizmet verdiği kurumlar ve sektörlere göre örnek çalışmalar.",
   alternates: { canonical: absoluteUrl("/referanslar/") },
 };
 

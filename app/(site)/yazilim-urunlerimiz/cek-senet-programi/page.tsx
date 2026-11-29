@@ -27,7 +27,7 @@ const product = getProductBySlug("cek-senet-programi")!;
 const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
 
 export const metadata: Metadata = {
-  title: `${product.name} — ${product.tagline}`,
+  title: product.seoTitle ?? `${product.name} — ${product.tagline}`,
   description: product.metaDescription,
   alternates: { canonical: `/yazilim-urunlerimiz/${product.slug}/` },
   ...ogMeta({

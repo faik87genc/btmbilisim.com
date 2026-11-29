@@ -10,7 +10,7 @@ import { absoluteUrl } from "@/lib/siteView";
 // Live only once lib/data/trust.ts lists team members (with their consent).
 
 export const metadata: Metadata = {
-  title: `Ekibimiz${site.titleSuffix}`,
+  title: `Ekibimiz: Kurucu ve Danışmanlar${site.titleSuffix}`,
   description: "BTM Bilişim ekibi: kurucumuz Oğuzhan Batum ve sistem & network, bilgi güvenliği danışmanı, ISO 27001 baş denetçi Faik Genç.",
   alternates: { canonical: absoluteUrl("/ekibimiz/") },
 };
