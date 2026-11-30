@@ -1,4 +1,4 @@
-import { and, desc, eq, lte } from "drizzle-orm";
+import { and, desc, eq, getTableColumns, lte, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { pages, type Page } from "@/lib/db/schema";
 import { slugifyTr } from "@/lib/slug";
@@ -38,13 +38,37 @@ export function isPageLive(p: Pick<Page, "published" | "publishedAt">): boolean 
   return p.published && !!p.publishedAt && p.publishedAt.getTime() <= Date.now();
 }
 
+// Listings, related posts, sitemap and feed never render the article body;
+// only a page's own route does (via resolveContent, one row). Leaving
+// `content` out shrinks this query from ~1 MB to a few dozen KB. It ran on
+// every article/service render, and on Neon's free plan that traffic used up
+// the 5 GB monthly network-transfer allowance (Nov 2026). Post cards still
+// show a reading time, so Postgres counts the words and sends just the number.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const { content: _content, ...listColumns } = getTableColumns(pages);
+const wordCountSql = sql<number>`coalesce(array_length(regexp_split_to_array(btrim(
+  regexp_replace(regexp_replace(${pages.content}, '!\\[[^\\]]*\\]\\([^)]*\\)', ' ', 'g'), '\\]\\([^)]*\\)', ']', 'g')
+), '\\s+'), 1), 0)`;
+
+const listedWords = new WeakMap<object, number>();
+
+/** Word count of a row from getPublishedPages() whose body was not fetched. */
+export function listedWordCount(p: object): number | undefined {
+  return listedWords.get(p);
+}
+
 async function queryPublishedPages(): Promise<Page[] | null> {
   try {
-    return await db
-      .select()
+    const rows = await db
+      .select({ ...listColumns, wordCount: wordCountSql })
       .from(pages)
       .where(and(eq(pages.published, true), lte(pages.publishedAt, new Date())))
       .orderBy(desc(pages.publishedAt));
+    return rows.map(({ wordCount, ...r }) => {
+      const page: Page = { ...r, content: "" };
+      listedWords.set(page, Number(wordCount) || 0);
+      return page;
+    });
   } catch {
     return null;
   }

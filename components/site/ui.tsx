@@ -5,7 +5,7 @@ import type { Page } from "@/lib/db/schema";
 import { JsonLd } from "@/components/site/Parts";
 import { Container } from "@/components/ensa/Container";
 import { breadcrumbJsonLd } from "@/lib/structuredData";
-import { pageHref } from "@/lib/pages";
+import { listedWordCount, pageHref } from "@/lib/pages";
 import { site } from "@/lib/site";
 import { formatDateTr, readingTimeMinutes, type Crumb } from "@/lib/siteView";
 
@@ -147,7 +147,9 @@ export function PostCard({
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const tag = post.tags[0];
   const date = post.publishedAt ?? post.createdAt;
-  const minutes = readingTimeMinutes(post.content);
+  // Listed rows arrive without their body; the DB sent the word count instead.
+  const words = listedWordCount(post);
+  const minutes = words === undefined ? readingTimeMinutes(post.content) : Math.max(2, Math.round(words / 180));
   return (
     <article className="card-v2 card-v2-link group flex h-full flex-col overflow-hidden">
       <div className="photo-tone relative aspect-[16/10] w-full shrink-0 rounded-none rounded-t-[13px]">
