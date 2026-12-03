@@ -68,7 +68,7 @@ export async function proxy(request: NextRequest) {
     !STATIC_ROUTES.has(slugMatch[1]) &&
     !/^sayfa-\d+$/.test(slugMatch[1]) &&
     !request.cookies.has("__prerender_bypass") &&
-    !(await isKnownSlug(slugMatch[1]))
+    !(await isKnownSlug(slugMatch[1], request.nextUrl.origin))
   ) {
     return NOT_FOUND();
   }

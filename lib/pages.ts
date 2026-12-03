@@ -1,4 +1,5 @@
-import { and, desc, eq, getTableColumns, lte, sql } from "drizzle-orm";
+import { desc, eq, getTableColumns, sql } from "drizzle-orm";
+import { unstable_cache } from "next/cache";
 import { db } from "@/lib/db";
 import { pages, type Page } from "@/lib/db/schema";
 import { slugifyTr } from "@/lib/slug";
@@ -57,42 +58,48 @@ export function listedWordCount(p: object): number | undefined {
   return listedWords.get(p);
 }
 
-async function queryPublishedPages(): Promise<Page[] | null> {
-  try {
-    const rows = await db
+/** Cache tag for every cached read of the `pages` table (see app/admin/actions.ts). */
+export const PAGES_CACHE_TAG = "pages";
+
+// The published list lives in the Next data cache (shared by every server
+// instance and kept across cold starts), not in process memory: a per-process
+// 30 s cache still woke Neon on almost every request, so its free compute
+// quota never got a chance to idle. Admin saves expire it with
+// `updateTag(PAGES_CACHE_TAG)`; the daily revalidate is only a backstop for
+// rows written outside the admin (scripts). "Is it live yet?" is checked at
+// read time, so a scheduled post still appears on time without a DB query.
+// Throws on DB errors on purpose: a thrown result is never cached.
+const cachedPublishedRows = unstable_cache(
+  async () =>
+    db
       .select({ ...listColumns, wordCount: wordCountSql })
       .from(pages)
-      .where(and(eq(pages.published, true), lte(pages.publishedAt, new Date())))
-      .orderBy(desc(pages.publishedAt));
-    return rows.map(({ wordCount, ...r }) => {
-      const page: Page = { ...r, content: "" };
-      listedWords.set(page, Number(wordCount) || 0);
-      return page;
-    });
+      .where(eq(pages.published, true))
+      .orderBy(desc(pages.publishedAt)),
+  ["published-pages-v2"],
+  { tags: [PAGES_CACHE_TAG], revalidate: 60 * 60 * 24 },
+);
+
+async function queryPublishedPages(): Promise<Page[] | null> {
+  try {
+    const rows = await cachedPublishedRows();
+    return rows
+      .map(({ wordCount, ...r }) => {
+        // The data cache stores JSON, so Date columns come back as strings.
+        const page: Page = {
+          ...r,
+          content: "",
+          publishedAt: r.publishedAt ? new Date(r.publishedAt) : null,
+          createdAt: new Date(r.createdAt),
+          updatedAt: new Date(r.updatedAt),
+        };
+        listedWords.set(page, Number(wordCount) || 0);
+        return page;
+      })
+      .filter(isPageLive);
   } catch {
     return null;
   }
-}
-
-// `select()` pulls every column, `content` included, for every published row,
-// and almost every public route calls this. A build renders all of them, so
-// without a shared result each page re-downloaded the whole table (Neon's free
-// plan counts that as network transfer). Callers only filter and sort copies,
-// so one shared array per server process is safe. 30 s keeps a build to a
-// handful of fetches while an admin save shows up almost at once.
-const PUBLISHED_TTL_MS = 30_000;
-let publishedCache: { at: number; rows: Promise<Page[] | null> } | null = null;
-
-function cachedPublishedPages(): Promise<Page[] | null> {
-  const now = Date.now();
-  if (publishedCache && now - publishedCache.at < PUBLISHED_TTL_MS) return publishedCache.rows;
-  const rows = queryPublishedPages();
-  publishedCache = { at: now, rows };
-  // A failed query must not be remembered, or the retry below would just reuse it.
-  void rows.then((r) => {
-    if (r === null && publishedCache?.rows === rows) publishedCache = null;
-  });
-  return rows;
 }
 
 export async function getPublishedPages(): Promise<Page[]> {
@@ -100,8 +107,8 @@ export async function getPublishedPages(): Promise<Page[]> {
   // concurrent hits `generateStaticParams` triggers at build time) into a
   // non-event instead of silently baking an empty page list into a static
   // build — same pattern as the source project's `getPublishedPosts()`.
-  let rows = await cachedPublishedPages();
-  if (rows === null) rows = await cachedPublishedPages();
+  let rows = await queryPublishedPages();
+  if (rows === null) rows = await queryPublishedPages();
   // Still unreachable (or not configured yet): serve the static-site content.
   return rows ?? fallbackPages();
 }

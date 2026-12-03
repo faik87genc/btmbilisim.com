@@ -3,7 +3,7 @@
 import { REDIRECTED_SLUGS } from "@/lib/legacyRedirects";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { after } from "next/server";
 import { eq } from "drizzle-orm";
 import { put } from "@vercel/blob";
@@ -37,7 +37,7 @@ import {
 import type { ArticleDraft } from "@/lib/ai/articleDraft";
 import type { NewsDraft } from "@/lib/ai/newsDraft";
 import { fetchArticle, NewsFetchError } from "@/lib/newsSource";
-import { isPageLive, pageHref, tagSlug } from "@/lib/pages";
+import { PAGES_CACHE_TAG, isPageLive, pageHref, tagSlug } from "@/lib/pages";
 import { assertPublicHost } from "@/lib/publicHost";
 import { submitToIndexNow } from "@/lib/indexNow";
 import { site } from "@/lib/site";
@@ -905,6 +905,9 @@ function revalidatePublicSurfaces(hrefs: string[], tags: string[] = []) {
     ...hrefs.map((h) => h.replace(/\/+$/, "") || "/"),
     ...tags.map((t) => `/blog/etiket/${tagSlug(t)}`),
   ]);
+  // Expire the cached published list + known slugs (lib/pages.ts,
+  // app/api/known-slugs) first, so the re-rendered pages see this change.
+  updateTag(PAGES_CACHE_TAG);
   for (const path of paths) revalidatePath(path);
 }
 
