@@ -54,19 +54,23 @@ function TocList({ toc }: { toc: TocEntry[] }) {
 // responsive variants so mobile downloads the 640w/960w file, not the original.
 function CoverImage({ src, alt }: { src: string; alt: string }) {
   const info = imageInfo(src);
+  const common = {
+    src: info?.src ?? src,
+    srcSet: info?.srcSet,
+    sizes: info?.srcSet ? IMG_SIZES.cover : undefined,
+    width: info?.width ?? 1200,
+    height: info?.height ?? 750,
+    decoding: "async" as const,
+  };
+  // Whole image shown (contain) over a blurred copy, so a cover of any ratio
+  // fits the 16:10 frame without cutting its text. Same src: fetched once.
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={info?.src ?? src}
-      srcSet={info?.srcSet}
-      sizes={info?.srcSet ? IMG_SIZES.cover : undefined}
-      alt={alt}
-      width={info?.width ?? 1200}
-      height={info?.height ?? 750}
-      loading="eager"
-      fetchPriority="high"
-      decoding="async"
-    />
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img {...common} alt="" aria-hidden="true" className="cover-fit-bg absolute inset-0" loading="eager" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img {...common} alt={alt} className="cover-fit-fg relative" loading="eager" fetchPriority="high" />
+    </>
   );
 }
 
@@ -189,7 +193,9 @@ async function PostBody({ page, related, crumbs }: { page: Page; related: Page[]
                 </li>
               </ul>
             </div>
-            <div className="photo-tone aspect-[16/10] w-full rounded-[20px] border border-slate-200 shadow-[0_24px_48px_-28px_rgb(11_18_32/0.35)]">
+            <div
+              className={`photo-tone aspect-[16/10] w-full rounded-[20px] border border-slate-200 shadow-[0_24px_48px_-28px_rgb(11_18_32/0.35)]${page.coverImageUrl ? " cover-fit" : ""}`}
+            >
               {page.coverImageUrl ? (
                 <CoverImage src={page.coverImageUrl} alt={page.title} />
               ) : (

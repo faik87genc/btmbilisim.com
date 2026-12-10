@@ -812,6 +812,26 @@
       rgb(34 81 204 / 0.16);
     mix-blend-mode: multiply;
   }
+  /* Blog covers carry their own text (infographic style) and arrive in any
+     ratio: show the whole image (contain), fill the leftover bands with a
+     blurred copy of it, and skip the duotone so the text stays crisp. */
+  .photo-tone.cover-fit img,
+  .cover-fit img {
+    filter: none;
+  }
+  .photo-tone.cover-fit img.cover-fit-fg,
+  .cover-fit img.cover-fit-fg {
+    object-fit: contain;
+  }
+  .photo-tone.cover-fit img.cover-fit-bg,
+  .cover-fit img.cover-fit-bg {
+    object-fit: cover;
+    filter: blur(20px) saturate(1.1) brightness(0.85);
+    transform: scale(1.2);
+  }
+  .photo-tone.cover-fit::after {
+    display: none;
+  }
 
   /* Contact form on the dark panel (app/(site)/iletisim/page.tsx). Scoped from
      the parent so components/ContactForm.tsx itself stays untouched: labels in

@@ -44,16 +44,27 @@ export function BlogCard({
         title={post.title}
         className="card card-link group flex h-full flex-col overflow-hidden"
       >
-        <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-navy-900">
+        <div className="cover-fit relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-navy-900">
           {post.coverImageUrl ? (
-            <Image
-              src={post.coverImageUrl}
-              alt={post.title}
-              fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              priority={priority}
-              className="object-cover [filter:grayscale(0.2)_contrast(1.04)] transition-transform duration-500 group-hover:scale-[1.03]"
-            />
+            <>
+              <Image
+                src={post.coverImageUrl}
+                alt=""
+                aria-hidden="true"
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                priority={priority}
+                className="cover-fit-bg"
+              />
+              <Image
+                src={post.coverImageUrl}
+                alt={post.title}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                priority={priority}
+                className="cover-fit-fg transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+            </>
           ) : (
             <div className="relative flex h-full w-full flex-col justify-end bg-brand-gradient p-5">
               <div className="bg-blueprint pointer-events-none absolute inset-0" aria-hidden="true" />

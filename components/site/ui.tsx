@@ -152,16 +152,30 @@ export function PostCard({
   const minutes = words === undefined ? readingTimeMinutes(post.content) : Math.max(2, Math.round(words / 180));
   return (
     <article className="card-v2 card-v2-link group flex h-full flex-col overflow-hidden">
-      <div className="photo-tone relative aspect-[16/10] w-full shrink-0 rounded-none rounded-t-[13px]">
+      <div
+        className={`photo-tone relative aspect-[16/10] w-full shrink-0 rounded-none rounded-t-[13px]${post.coverImageUrl ? " cover-fit" : ""}`}
+      >
         {post.coverImageUrl ? (
-          <Image
-            src={post.coverImageUrl}
-            alt=""
-            fill
-            sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) 50vw, 400px"
-            priority={priority}
-            className="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-          />
+          <>
+            {/* Same src + sizes as the foreground, so the browser fetches it once. */}
+            <Image
+              src={post.coverImageUrl}
+              alt=""
+              aria-hidden="true"
+              fill
+              sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) 50vw, 400px"
+              priority={priority}
+              className="cover-fit-bg"
+            />
+            <Image
+              src={post.coverImageUrl}
+              alt=""
+              fill
+              sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) 50vw, 400px"
+              priority={priority}
+              className="cover-fit-fg transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+            />
+          </>
         ) : (
           <CoverFallback label={tag} />
         )}
