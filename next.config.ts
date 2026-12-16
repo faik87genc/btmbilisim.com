@@ -107,7 +107,9 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion"],
-    inlineCss: true,
+    // inlineCss was on: it put the whole stylesheet into every page twice
+    // (a <style> tag plus the RSC payload), ~200 KB per page, which drove the
+    // Vercel ISR read and Fast Origin Transfer quotas. A cached .css file is cheaper.
     // Admin cover uploads go through a Server Action; the 1 MB default made
     // any photo over 1 MB fail before reaching the action. Vercel caps
     // function request bodies at 4.5 MB, so match that.

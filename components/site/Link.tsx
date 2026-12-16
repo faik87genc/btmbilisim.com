@@ -39,7 +39,10 @@ function resolveTitle(title: unknown, ariaLabel: unknown, children: ReactNode): 
 
 export default function Link({ title, children, ...rest }: ComponentProps<typeof NextLink>) {
   return (
-    <NextLink {...rest} title={resolveTitle(title, rest["aria-label"], children)}>
+    // prefetch={false}: viewport prefetch fetched every linked page (60+ per
+    // visit) and multiplied Vercel ISR reads; hover still prefetches. An
+    // explicit prefetch prop in `rest` overrides this.
+    <NextLink prefetch={false} {...rest} title={resolveTitle(title, rest["aria-label"], children)}>
       {children}
     </NextLink>
   );
