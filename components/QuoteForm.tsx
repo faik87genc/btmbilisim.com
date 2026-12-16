@@ -92,7 +92,8 @@ export function QuoteForm() {
     try {
       const res = await fetch("/api/contact/", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        // X-BTM-Form: CSRF guard checked by app/api/contact/route.ts.
+        headers: { "Content-Type": "application/json", "X-BTM-Form": "1" },
         body: JSON.stringify({ ...v, topic: TOPIC }),
       });
       if (!res.ok) throw new Error(String(res.status));

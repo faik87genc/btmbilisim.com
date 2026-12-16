@@ -87,16 +87,36 @@ function getTransport() {
   });
 }
 
+// CSRF (CWE-352). The public pages are statically rendered, so a per-session
+// token field cannot be embedded in them; instead every request must prove it
+// came from a script on this origin, in layers:
+// 1. JSON content type + the custom FORM_HEADER: neither can be sent
+//    cross-origin without a CORS preflight, and this route answers none.
+// 2. Sec-Fetch-Site must be same-origin when the browser sends it (this also
+//    refuses same-site subdomains).
+// 3. Origin, when present, must be this host.
+const FORM_HEADER = "x-btm-form";
+
+function isSameOrigin(request: Request): boolean {
+  const fetchSite = request.headers.get("sec-fetch-site");
+  if (fetchSite && fetchSite !== "same-origin") return false;
+  const origin = request.headers.get("origin");
+  if (!origin) return true;
+  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  try {
+    return !!host && new URL(origin).host === host;
+  } catch {
+    return false;
+  }
+}
+
 export async function POST(request: Request) {
-  // Both forms post JSON with fetch() from this origin. Requiring the JSON
-  // content type means another site cannot submit without a CORS preflight
-  // (which is never answered), and Sec-Fetch-Site rejects cross-site requests
-  // outright in browsers that send it.
+  // Both forms post JSON with fetch() from this origin (see the CSRF note above).
   const contentType = request.headers.get("content-type") ?? "";
   if (!contentType.toLowerCase().startsWith("application/json")) {
     return NextResponse.json({ error: "unsupported-media-type" }, { status: 415 });
   }
-  if (request.headers.get("sec-fetch-site") === "cross-site") {
+  if (request.headers.get(FORM_HEADER) !== "1" || !isSameOrigin(request)) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
   if (Number(request.headers.get("content-length")) > MAX_BODY_BYTES) {
