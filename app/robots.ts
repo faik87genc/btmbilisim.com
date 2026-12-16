@@ -33,6 +33,11 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       { userAgent: "*", allow: "/", disallow: DISALLOW },
       { userAgent: AI_CRAWLERS, allow: "/", disallow: DISALLOW },
+      // Meta's AI crawlers re-fetched every page dozens of times a day
+      // (~10K requests/day, over half of all traffic), which pushed the
+      // Vercel Hobby quotas over. facebookexternalhit (link previews) is a
+      // different agent and stays allowed.
+      { userAgent: ["meta-webindexer", "meta-externalagent"], disallow: "/" },
     ],
     sitemap: `${site.baseUrl}/sitemap.xml`,
   };
