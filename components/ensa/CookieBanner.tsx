@@ -6,8 +6,8 @@ import Link from "@/components/site/Link";
 //
 // Runs while the HTML is parsed, before first paint: shows the banner for
 // visitors without a stored choice, so nothing jumps after hydration.
-// Keep the "cookie-consent" key in sync with SiteBehavior.tsx.
-const SHOW_BANNER_EARLY = `(function(){try{if(localStorage.getItem("cookie-consent"))return}catch(e){}var b=document.getElementById("cookie-banner");if(b)b.hidden=false})()`;
+// Keep the "cookie_consent" cookie name in sync with SiteBehavior.tsx.
+const SHOW_BANNER_EARLY = `(function(){if(/(?:^|;\\s*)cookie_consent=(accepted|rejected)(?:;|$)/.test(document.cookie))return;var b=document.getElementById("cookie-banner");if(b)b.hidden=false})()`;
 
 export function CookieBanner() {
   return (

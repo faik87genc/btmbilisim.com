@@ -7,8 +7,23 @@ import { useEffect } from "react";
 // "Çerez Tercihleri" button #cookie-prefs), plus one-open-at-a-time FAQ groups.
 // Navigation menus have their own components (Header/NavActive/MobileMenu).
 
-const CONSENT_KEY = "cookie-consent";
+// The choice lives in a first-party cookie, not Web Storage (CWE-922 scanners
+// flag any localStorage use). It is not HttpOnly on purpose: this script must
+// read it, and it holds only "accepted"/"rejected". Keep the name in sync with
+// components/ensa/CookieBanner.tsx.
+const CONSENT_COOKIE = "cookie_consent";
+const CONSENT_MAX_AGE = 60 * 60 * 24 * 365;
 const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID || "";
+
+function readConsent(): string | null {
+  const m = document.cookie.match(new RegExp(`(?:^|;\\s*)${CONSENT_COOKIE}=(accepted|rejected)(?:;|$)`));
+  return m ? m[1] : null;
+}
+
+function writeConsent(value: "accepted" | "rejected") {
+  const secure = location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `${CONSENT_COOKIE}=${value}; Path=/; Max-Age=${CONSENT_MAX_AGE}; SameSite=Lax${secure}`;
+}
 
 function loadAnalytics() {
   const w = window as unknown as { __gaLoaded?: boolean; dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void };
@@ -58,16 +73,11 @@ export function SiteBehavior() {
     document.addEventListener("toggle", onToggle, true);
     window.addEventListener("resize", reserveBanner);
 
-    let stored: string | null = null;
-    try {
-      stored = localStorage.getItem(CONSENT_KEY);
-    } catch {}
+    let stored = readConsent();
     const choose = (value: "accepted" | "rejected") => () => {
       const wasAccepted = stored === "accepted";
       stored = value;
-      try {
-        localStorage.setItem(CONSENT_KEY, value);
-      } catch {}
+      writeConsent(value);
       if (banner) banner.hidden = true;
       reserveBanner();
       if (value === "accepted") loadAnalytics();

@@ -1,17 +1,10 @@
 import type { NextConfig } from "next";
 import { SLUG_REDIRECTS } from "./lib/legacyRedirects";
 
-// Content-Security-Policy, in two layers (see node_modules/next/dist/docs/
-// 01-app/02-guides/content-security-policy.md, "Without Nonces"):
-//
-// 1. ENFORCED — only directives that cannot break rendering: no plugins, no
-//    <base> hijack, no framing by other sites, forms post only to this origin
-//    (the public forms use fetch(); admin forms are Server Actions on /admin).
-//
-// 2. REPORT-ONLY — the full allow-list. It never blocks anything; violations
-//    are POSTed to /api/csp-report/ and logged. Once the Vercel logs show no
-//    legitimate violations for a while, move these directives into the
-//    enforced header.
+// Content-Security-Policy (see node_modules/next/dist/docs/01-app/02-guides/
+// content-security-policy.md, "Without Nonces"). The full allow-list is
+// ENFORCED; it ran report-only first. Blocked loads are still POSTed to
+// /api/csp-report/ and show up in the Vercel logs.
 //    - 'unsafe-inline' script/style stays: Next's inline bootstrap
 //      (self.__next_f), inline JSON-LD and style attributes need it, and nonces
 //      would force every page to dynamic rendering.
@@ -19,45 +12,42 @@ import { SLUG_REDIRECTS } from "./lib/legacyRedirects";
 //      React/Next do not use eval.
 //    - googletagmanager / google-analytics: GA4, loaded only after cookie
 //      consent and only when NEXT_PUBLIC_GA4_ID is set (SiteBehavior.tsx).
-//    - frame-src: the Google Maps embed on /iletisim/.
-//    - blob storage host: admin-uploaded cover images.
+//    - frame-src: the Google Maps embed on /iletisim/ (ConsentMap.tsx).
+//    - img-src https:: blog posts embed images from other hosts (e.g.
+//      images.unsplash.com); images cannot run script, so any HTTPS host is ok.
+//    - connect-src blob storage host: admin cover uploads.
+//    - no plugins, no <base> hijack, no framing by other sites, forms post
+//      only to this origin (public forms use fetch(); admin forms are Server
+//      Actions on /admin).
 const isDev = process.env.NODE_ENV === "development";
 
 const BLOB_HOST = "https://*.public.blob.vercel-storage.com";
 const CSP_REPORT_PATH = "/api/csp-report/";
 
-const cspBaseline = [
+const csp = [
+  "default-src 'self'",
   "base-uri 'self'",
   "object-src 'none'",
   "frame-ancestors 'self'",
   "form-action 'self'",
-];
-
-// script-src is enforced too: 'unsafe-inline' stays (Next's inline bootstrap,
-// JSON-LD), but scripts can only load from this origin and GA4.
-const scriptSrc = `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com`;
-const cspEnforced = [...cspBaseline, scriptSrc].join("; ");
-
-const cspReportOnly = [
-  "default-src 'self'",
-  ...cspBaseline,
-  scriptSrc,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com`,
+  "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: ${BLOB_HOST} https://*.google-analytics.com https://*.googletagmanager.com`,
+  "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   `connect-src 'self' ${BLOB_HOST} https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com`,
   "frame-src https://www.google.com https://maps.google.com",
   "worker-src 'self' blob:",
   "manifest-src 'self'",
   "media-src 'self'",
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
   `report-uri ${CSP_REPORT_PATH}`,
   "report-to csp",
 ].join("; ");
 
 // Applied to every response.
 const securityHeaders = [
-  { key: "Content-Security-Policy", value: cspEnforced },
-  { key: "Content-Security-Policy-Report-Only", value: cspReportOnly },
+  { key: "Content-Security-Policy", value: csp },
   // Reporting API endpoint used by `report-to csp` (Chromium); `report-uri`
   // above covers Firefox/Safari.
   { key: "Reporting-Endpoints", value: `csp="${CSP_REPORT_PATH}"` },
