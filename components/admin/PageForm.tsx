@@ -10,9 +10,11 @@ import { ImageUploadField } from "./ImageUploadField";
 import { SeoAssistant } from "./SeoAssistant";
 import { ImportPanel, type ImportResult } from "./ImportPanel";
 import { AiGeneratePanel } from "./AiGeneratePanel";
+import { PageJsonPanel } from "./PageJsonPanel";
 import { NewsRewritePanel, type NewsApplyResult } from "./NewsRewritePanel";
 import type { ArticleDraft } from "@/lib/ai/articleDraft";
 import type { Page } from "@/lib/db/schema";
+import type { BackupPage } from "@/lib/backup";
 import { site } from "@/lib/site";
 import { analyzeBlogPost } from "@/lib/seo/analyzeBlogPost";
 import type { AdminSeoContext } from "@/lib/adminSeoContext";
@@ -84,6 +86,7 @@ export function PageForm({
   const [coverImageUrl, setCoverImageUrl] = useState(page?.coverImageUrl ?? "");
   const [ogImageUrl, setOgImageUrl] = useState(page?.ogImageUrl ?? "");
   const [authorName, setAuthorName] = useState(page?.authorName ?? "");
+  const [noindex, setNoindex] = useState(page?.noindex ?? false);
   type PublishMode = "draft" | "now" | "schedule";
   const [publishMode, setPublishMode] = useState<PublishMode>(() => {
     if (!page?.published) return "draft";
@@ -141,6 +144,53 @@ export function PageForm({
       setSlugTouched(true);
     }
     setImported(true);
+  };
+
+  /** The form as it stands (unsaved edits included), in backup format. */
+  const currentPage = (): BackupPage => ({
+    kind,
+    title,
+    slug: slugifyTr(effectiveSlug),
+    excerpt,
+    content,
+    metaTitle,
+    metaDescription,
+    focusKeyword,
+    coverImageUrl,
+    ogImageUrl,
+    authorName,
+    tags,
+    noindex,
+    published: publishMode !== "draft",
+    publishedAt:
+      publishMode === "schedule" && scheduledLocal
+        ? new Date(`${scheduledLocal}:00+03:00`).toISOString()
+        : publishMode === "now"
+          ? (page?.publishedAt?.toISOString() ?? null)
+          : null,
+  });
+
+  const applyBackup = (p: BackupPage) => {
+    setKind(p.kind);
+    setTitle(p.title);
+    setSlug(p.slug ?? "");
+    setSlugTouched(Boolean(p.slug));
+    setExcerpt(p.excerpt ?? "");
+    setContent(p.content);
+    setMetaTitle(p.metaTitle ?? "");
+    setMetaDescription(p.metaDescription ?? "");
+    setFocusKeyword(p.focusKeyword ?? "");
+    setCoverImageUrl(p.coverImageUrl ?? "");
+    setOgImageUrl(p.ogImageUrl ?? "");
+    setAuthorName(p.authorName ?? "");
+    setTagsRaw((p.tags ?? []).join(", "));
+    setNoindex(p.noindex ?? false);
+    // A published post goes in as "schedule" with its own date, so restoring an
+    // old post keeps its original publish date instead of stamping today.
+    const date = p.publishedAt ? new Date(p.publishedAt) : null;
+    const validDate = date && !Number.isNaN(date.getTime()) ? date : null;
+    setScheduledLocal(validDate ? toDatetimeLocalValue(validDate) : "");
+    setPublishMode(!p.published ? "draft" : validDate ? "schedule" : "now");
   };
 
   const handleImprove = async (failing: string[]) => {
@@ -259,6 +309,7 @@ export function PageForm({
         <NewsRewritePanel onApply={applyNews} onSetCover={setCoverImageUrl} />
 
         <ImportPanel onApply={applyImport} />
+        <PageJsonPanel getPage={currentPage} onLoad={applyBackup} />
         {imported && (
           <p className="rounded-sm bg-emerald-50 px-3 py-2 text-xs text-emerald-700">
             İçe aktarıldı. Alanları kontrol et, odak anahtar kelimeyi gir ve
@@ -448,7 +499,8 @@ export function PageForm({
             <input
               type="checkbox"
               name="noindex"
-              defaultChecked={page?.noindex}
+              checked={noindex}
+              onChange={(e) => setNoindex(e.target.checked)}
             />
             Arama motorlarından gizle (noindex)
           </label>

@@ -3,6 +3,7 @@ import { desc, eq } from "drizzle-orm";
 import { Plus, Pencil, CalendarClock, TriangleAlert } from "lucide-react";
 import { db } from "@/lib/db";
 import { pages } from "@/lib/db/schema";
+import { BackupButton } from "@/components/admin/BackupButton";
 import { DeleteButton } from "@/components/admin/DeleteButton";
 import { DatabaseSetupNotice } from "@/components/admin/SetupNotice";
 import { deletePage } from "@/app/admin/actions";
@@ -132,12 +133,15 @@ export default async function BlogListPage() {
     <div>
       <div className="flex items-center justify-between">
         <h1 className="font-display text-2xl font-semibold text-ink-900">Blog Yazıları</h1>
-        <Link
-          href="/admin/blog/new"
-          className="flex items-center gap-2 rounded-sm bg-gold-400 px-4 py-2 text-sm font-medium text-navy-950 hover:bg-gold-300"
-        >
-          <Plus className="h-4 w-4" /> Yeni Yazı
-        </Link>
+        <div className="flex items-start gap-3">
+          <BackupButton />
+          <Link
+            href="/admin/blog/new"
+            className="flex items-center gap-2 rounded-sm bg-gold-400 px-4 py-2 text-sm font-medium text-navy-950 hover:bg-gold-300"
+          >
+            <Plus className="h-4 w-4" /> Yeni Yazı
+          </Link>
+        </div>
       </div>
 
       <div className="mt-6">
@@ -174,6 +178,7 @@ export default async function BlogListPage() {
               >
                 <Pencil className="h-4 w-4" /> Düzenle
               </Link>
+              <BackupButton post={{ id: post.id, slug: post.slug }} />
               <DeleteButton
                 action={deletePage.bind(null, post.id)}
                 confirmText="Bu yazıyı silmek istediğinize emin misiniz?"

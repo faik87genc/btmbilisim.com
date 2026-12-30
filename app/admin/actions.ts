@@ -791,7 +791,9 @@ export async function savePage(
       existing = (await db.select().from(pages).where(eq(pages.id, id)))[0];
     } catch (e) {
       console.error("savePage: kayıt okunamadı", e);
-      return { error: "Veritabanına ulaşılamadı. Bağlantıyı kontrol edip tekrar dene." };
+      return {
+        error: "Veritabanına ulaşılamadı, kaydedilmedi. İçeriği \"JSON olarak indir\" ile yedekle, sonra tekrar dene.",
+      };
     }
     if (!existing) {
       return { error: "Düzenlenen kayıt bulunamadı (silinmiş olabilir)." };
@@ -867,7 +869,9 @@ export async function savePage(
     // redacts thrown messages in production) and give the user a way forward
     // instead of the generic crash screen.
     console.error("savePage: beklenmeyen DB hatası", e);
-    return { error: "Kaydedilirken beklenmeyen bir hata oluştu. Tekrar dene." };
+    return {
+      error: "Kaydedilirken beklenmeyen bir hata oluştu. İçeriği \"JSON olarak indir\" ile yedekle, sonra tekrar dene.",
+    };
   }
 
   revalidatePublicSurfaces([
